@@ -1,0 +1,42 @@
+[
+  {
+    "rank_name": "Warrior",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/9/97/Warrior.png/revision/latest/scale-to-width-down/150?cb=20240224061300"
+  },
+  {
+    "rank_name": "Elite",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/e/e3/Elite.png/revision/latest/scale-to-width-down/150?cb=20240224061417"
+  },
+  {
+    "rank_name": "Master",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/6/6b/Master.png/revision/latest/scale-to-width-down/150?cb=20240224061525"
+  },
+  {
+    "rank_name": "Grandmaster",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/2/28/Grandmaster.png/revision/latest/scale-to-width-down/150?cb=20240224061700"
+  },
+  {
+    "rank_name": "Epic",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/2/26/Epic.png/revision/latest/scale-to-width-down/150?cb=20240224061803"
+  },
+  {
+    "rank_name": "Legend",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/1/10/Legend.png/revision/latest/scale-to-width-down/150?cb=20240224061855"
+  },
+  {
+    "rank_name": "Mythic",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/e/ec/Mythic.png/revision/latest/scale-to-width-down/150?cb=20240224061935"
+  },
+  {
+    "rank_name": "Mythical Honor",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/c/c8/Mythical_Honor.png/revision/latest/scale-to-width-down/150?cb=20240224062004"
+  },
+  {
+    "rank_name": "Mythical Glory",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/4/42/Mythical_Glory.png/revision/latest/scale-to-width-down/150?cb=20240224062034"
+  },
+  {
+    "rank_name": "Mythical Immortal",
+    "rank_image": "https://static.wikia.nocookie.net/mobile-legends/images/3/3c/Mythical_Immortal.png/revision/latest/scale-to-width-down/150?cb=20240224062115"
+  }
+]
