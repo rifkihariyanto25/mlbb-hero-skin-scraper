@@ -4978,5 +4978,17 @@
       }
     ],
     "total_skins": 2
+  },
+  {
+    "url": "https://mobile-legends.fandom.com/wiki/Sora",
+    "hero_name": "Sora",
+    "hero_image": "https://static.wikia.nocookie.net/mobile-legends/images/0/00/Hero1311-portrait.png/revision/latest/scale-to-width-down/268?cb=20250928034928",
+    "skins": [
+      {
+        "skin_name": "Shifting Cloud",
+        "skin_image": "https://static.wikia.nocookie.net/mobile-legends/images/2/26/Sora_%28Shifting_Cloud%29.jpg/revision/latest/scale-to-width-down/185?cb=20250928035802"
+      }
+    ],
+    "total_skins": 1
   }
 ]

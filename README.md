@@ -17,6 +17,7 @@ Data hasil scraping disimpan dalam format JSON untuk kemudahan pengolahan lebih 
 - ✅ Scraping otomatis 130+ heroes dari Mobile Legends Wiki
 - ✅ Mengambil nama dan gambar hero
 - ✅ Mengambil semua skin beserta gambarnya
+- ✅ **Kategorisasi skin Common** - Menambahkan kategori "Common" untuk skin-skin tertentu
 - ✅ Output dalam format JSON terstruktur
 - ✅ Rate limiting (delay 1 detik antar request) untuk menghormati server
 - ✅ Error handling untuk koneksi yang tidak stabil
@@ -46,6 +47,8 @@ pip install -r requirements.txt
 
 ## 📖 Cara Penggunaan
 
+### 1. Scraping Data Hero dan Skin
+
 Jalankan script scraper:
 
 ```powershell
@@ -61,6 +64,34 @@ Script akan:
 
 **Estimasi waktu:** ~2-3 menit untuk scraping semua hero (dengan delay 1 detik antar request).
 
+### 2. Menambahkan Kategori Common Skins
+
+Setelah melakukan scraping hero, jalankan script untuk menambahkan kategori:
+
+```powershell
+python scrape_common_skins.py
+```
+
+Script ini akan:
+
+1. Scraping halaman Common Skins dari wiki
+2. Mencocokkan skin dengan data yang sudah ada
+3. Menambahkan field `category` untuk setiap skin
+4. Update file `mlbb_heroes.json`
+
+**Hasil:**
+
+- Skin yang termasuk Common akan diberi kategori `"category": "Common"`
+- Skin lainnya akan diberi kategori `"category": "Other"`
+
+### 3. Melihat Statistik Kategori
+
+Untuk melihat ringkasan dan statistik kategori:
+
+```powershell
+python check_categories.py
+```
+
 ## 📊 Format Output
 
 Data disimpan dalam `mlbb_heroes.json` dengan struktur:
@@ -74,11 +105,18 @@ Data disimpan dalam `mlbb_heroes.json` dengan struktur:
     "skins": [
       {
         "skin_name": "Moonlight Archer",
-        "skin_image": "https://static.wikia.nocookie.net/.../Miya_Moonlight_Archer.jpg"
+        "skin_image": "https://static.wikia.nocookie.net/.../Miya_Moonlight_Archer.jpg",
+        "category": "Other"
       },
       {
         "skin_name": "Burning Bow",
-        "skin_image": "https://static.wikia.nocookie.net/.../Miya_Burning_Bow.jpg"
+        "skin_image": "https://static.wikia.nocookie.net/.../Miya_Burning_Bow.jpg",
+        "category": "Common"
+      },
+      {
+        "skin_name": "Jungle Ranger",
+        "skin_image": "https://static.wikia.nocookie.net/.../Miya_Jungle_Ranger.jpg",
+        "category": "Common"
       }
     ],
     "total_skins": 13
@@ -86,17 +124,31 @@ Data disimpan dalam `mlbb_heroes.json` dengan struktur:
 ]
 ```
 
+### Statistik Dataset
+
+Berdasarkan data terbaru (setelah kategorisasi):
+
+- **Total Heroes:** 130
+- **Total Skins:** 985
+  - Common Skins: 203 (20.6%)
+  - Other Skins: 782 (79.4%)
+- **Heroes dengan Common Skins:** 121
+
 ## 🛠️ Struktur File
 
 ```
 .
-├── scrape_mlbb_heroes.py    # Script utama untuk scraping
-├── requirements.txt          # Dependencies Python
-├── mlbb_heroes.json          # Output hasil scraping
-├── analyze_html.py           # Script debug untuk analisis HTML
-├── debug_skin.py             # Script debug untuk skin
-├── debug_zilong.py           # Script debug untuk hero spesifik
-└── README.md                 # Dokumentasi ini
+├── scrape_mlbb_heroes.py     # Script utama untuk scraping hero & skin
+├── scrape_common_skins.py    # Script untuk menambahkan kategori Common
+├── check_categories.py        # Script untuk melihat statistik kategori
+├── requirements.txt           # Dependencies Python
+├── mlbb_heroes.json           # Output hasil scraping (dengan kategori)
+├── analyze_html.py            # Script debug untuk analisis HTML
+├── debug_skin.py              # Script debug untuk skin
+├── debug_zilong.py            # Script debug untuk hero spesifik
+├── debug_common_structure.py # Script debug untuk struktur Common skins
+├── debug_common_skins.html    # HTML debug hasil fetch
+└── README.md                  # Dokumentasi ini
 ```
 
 ## 🔍 Detail Teknis
@@ -117,7 +169,20 @@ Data disimpan dalam `mlbb_heroes.json` dengan struktur:
    - Mencari section "Gallery" → "Artwork" atau "Splash Arts"
    - Mengambil semua skin dari `div.wikia-gallery-item`
 
-3. **Error Handling:**
+3. **Scrape Common Skins:**
+
+   - Mengakses halaman `Common_skins`
+   - Parsing gallery items
+   - Mengambil data dari atribut `alt` image (format: "HeroName - SkinName")
+   - Mencocokkan dengan data yang sudah ada
+
+4. **Update Kategori:**
+
+   - Membaca file `mlbb_heroes.json`
+   - Menambahkan field `category` untuk setiap skin
+   - Menyimpan kembali dengan data yang sudah diupdate
+
+5. **Error Handling:**
    - Try-catch untuk setiap request
    - Timeout 15 detik per request
    - Continue ke hero berikutnya jika terjadi error
@@ -125,7 +190,7 @@ Data disimpan dalam `mlbb_heroes.json` dengan struktur:
 ### Selector CSS yang Digunakan
 
 ```python
-# Tabel hero
+# Tabel hero (di List_of_heroes)
 table.wikitable
 
 # Nama hero
@@ -134,8 +199,11 @@ h1.page-header__title
 # Gambar hero
 aside.portable-infobox figure.pi-item a.image img
 
-# Gallery skin
+# Gallery skin (di halaman hero)
 div.wikia-gallery > div.wikia-gallery-item
+
+# Gallery Common skins (di halaman Common_skins)
+div.wikia-gallery-item > img.thumbimage
 ```
 
 ## ⚠️ Catatan Penting
