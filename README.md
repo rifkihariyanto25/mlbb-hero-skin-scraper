@@ -1,26 +1,26 @@
 # Mobile Legends Heroes Scraper
 
-Script Python untuk scraping data hero dan skin dari [Mobile Legends Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/List_of_heroes).
+A Python script for scraping hero and skin data from the [Mobile Legends Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/List_of_heroes).
 
-## 📋 Deskripsi
+## 📋 Description
 
-Project ini adalah web scraper yang mengumpulkan informasi lengkap tentang hero Mobile Legends: Bang Bang, termasuk:
+This project is a web scraper that collects information about Mobile Legends: Bang Bang heroes, including:
 
-- Nama hero
-- Gambar/portrait hero
-- Daftar skin lengkap (nama + gambar)
+- Hero name
+- Hero image/portrait
+- Complete skin list (name + image)
 
-Data hasil scraping disimpan dalam format JSON untuk kemudahan pengolahan lebih lanjut.
+The scraped data is saved as JSON for easier further processing.
 
-## 🚀 Fitur
+## 🚀 Features
 
-- ✅ Scraping otomatis 130+ heroes dari Mobile Legends Wiki
-- ✅ Mengambil nama dan gambar hero
-- ✅ Mengambil semua skin beserta gambarnya
-- ✅ **Kategorisasi skin Common** - Menambahkan kategori "Common" untuk skin-skin tertentu
-- ✅ Output dalam format JSON terstruktur
-- ✅ Rate limiting (delay 1 detik antar request) untuk menghormati server
-- ✅ Error handling untuk koneksi yang tidak stabil
+- ✅ Automatic scraping of 130+ heroes from the Mobile Legends Wiki
+- ✅ Collects hero names and images
+- ✅ Collects all skins with their images
+- ✅ **Common skin categorization** - Adds the "Common" category to the relevant skins
+- ✅ Structured JSON output
+- ✅ Rate limiting (1 second delay between requests) to respect the server
+- ✅ Error handling for unstable connections
 
 ## 📦 Requirements
 
@@ -28,73 +28,73 @@ Data hasil scraping disimpan dalam format JSON untuk kemudahan pengolahan lebih 
 - requests
 - beautifulsoup4
 
-## 🔧 Instalasi
+## 🔧 Installation
 
-1. Clone atau download repository ini
+1. Clone or download this repository
 
-2. Buat virtual environment (opsional tapi direkomendasikan):
+2. Create a virtual environment (optional but recommended):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-3. Install dependencies:
+3. Install the dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## 📖 Cara Penggunaan
+## 📖 How to Use
 
-### 1. Scraping Data Hero dan Skin
+### 1. Scrape Hero and Skin Data
 
-Jalankan script scraper:
+Run the scraper script:
 
 ```powershell
 python scrape_mlbb_heroes.py
 ```
 
-Script akan:
+The script will:
 
-1. Mengambil daftar semua hero dari halaman utama
-2. Mengunjungi halaman detail setiap hero
-3. Scraping data hero dan skin
-4. Menyimpan hasil ke `mlbb_heroes.json`
+1. Get the list of all heroes from the main page
+2. Visit each hero's detail page
+3. Scrape the hero and skin data
+4. Save the results to `mlbb_heroes.json`
 
-**Estimasi waktu:** ~2-3 menit untuk scraping semua hero (dengan delay 1 detik antar request).
+**Estimated time:** ~2-3 minutes to scrape all heroes (with a 1 second delay between requests).
 
-### 2. Menambahkan Kategori Common Skins
+### 2. Add the Common Skins Category
 
-Setelah melakukan scraping hero, jalankan script untuk menambahkan kategori:
+After scraping the heroes, run the script that adds the category:
 
 ```powershell
 python scrape_common_skins.py
 ```
 
-Script ini akan:
+This script will:
 
-1. Scraping halaman Common Skins dari wiki
-2. Mencocokkan skin dengan data yang sudah ada
-3. Menambahkan field `category` untuk setiap skin
-4. Update file `mlbb_heroes.json`
+1. Scrape the Common Skins page of the wiki
+2. Match the skins with the existing data
+3. Add a `category` field to every skin
+4. Update the `mlbb_heroes.json` file
 
-**Hasil:**
+**Result:**
 
-- Skin yang termasuk Common akan diberi kategori `"category": "Common"`
-- Skin lainnya akan diberi kategori `"category": "Other"`
+- Common skins receive `"category": "Common"`
+- Other skins receive `"category": "Other"`
 
-### 3. Melihat Statistik Kategori
+### 3. View Category Statistics
 
-Untuk melihat ringkasan dan statistik kategori:
+To view a summary and the category statistics:
 
 ```powershell
 python check_categories.py
 ```
 
-## 📊 Format Output
+## 📊 Output Format
 
-Data disimpan dalam `mlbb_heroes.json` dengan struktur:
+The data is saved in `mlbb_heroes.json` with this structure:
 
 ```json
 [
@@ -124,122 +124,120 @@ Data disimpan dalam `mlbb_heroes.json` dengan struktur:
 ]
 ```
 
-### Statistik Dataset
+### Dataset Statistics
 
-Berdasarkan data terbaru (setelah kategorisasi):
+Counts after the Common categorization step:
 
 - **Total Heroes:** 130
 - **Total Skins:** 985
   - Common Skins: 203 (20.6%)
   - Other Skins: 782 (79.4%)
-- **Heroes dengan Common Skins:** 121
+- **Heroes with Common Skins:** 121
 
-## 🛠️ Struktur File
+## 🛠️ File Structure
 
 ```
 .
-├── scrape_mlbb_heroes.py     # Script utama untuk scraping hero & skin
-├── scrape_common_skins.py    # Script untuk menambahkan kategori Common
-├── check_categories.py        # Script untuk melihat statistik kategori
-├── requirements.txt           # Dependencies Python
-├── mlbb_heroes.json           # Output hasil scraping (dengan kategori)
-├── analyze_html.py            # Script debug untuk analisis HTML
-├── debug_skin.py              # Script debug untuk skin
-├── debug_zilong.py            # Script debug untuk hero spesifik
-├── debug_common_structure.py # Script debug untuk struktur Common skins
-├── debug_common_skins.html    # HTML debug hasil fetch
-└── README.md                  # Dokumentasi ini
+├── scrape_mlbb_heroes.py        # Main script for scraping heroes & skins
+├── scrape_common_skins.py       # Adds the Common category
+├── scrape_exceptional_skins.py  # Adds the Exceptional category
+├── scrape_deluxe_skins.py       # Adds the Deluxe category
+├── scrape_exquisite_skins.py    # Adds the Exquisite category
+├── scrape_grand_skins.py        # Adds the Grand category
+├── scrape_supreme_skins.py      # Adds the Supreme category
+├── recheck_all_categories.py    # Rechecks all skin categories
+├── check_categories.py          # Displays category statistics
+├── quick_count.py               # Counts skins per category
+├── requirements.txt             # Python dependencies
+├── mlbb_heroes.json             # Scraping output (categories are added by the scripts above)
+├── mlbb_ranks.json              # Rank data
+├── rank_images/                 # Rank images
+├── debug_ranks.html             # Debug HTML of the ranks page
+└── README.md                    # This documentation
 ```
 
-## 🔍 Detail Teknis
+## 🔍 Technical Details
 
-### Cara Kerja Scraper
+### How the Scraper Works
 
-1. **Ambil Daftar Hero:**
+1. **Get the Hero List:**
 
-   - Mengakses halaman `List_of_heroes`
-   - Parsing tabel hero dengan class `wikitable`
-   - Mengambil nama dan URL setiap hero
+   - Opens the `List_of_heroes` page
+   - Parses the hero table with the `wikitable` class
+   - Gets the name and URL of every hero
 
-2. **Scrape Detail Hero:**
+2. **Scrape Hero Details:**
 
-   - Mengunjungi halaman detail setiap hero
-   - Mengambil nama dari tag `<h1 class="page-header__title">`
-   - Mengambil gambar dari infobox (`aside.portable-infobox`)
-   - Mencari section "Gallery" → "Artwork" atau "Splash Arts"
-   - Mengambil semua skin dari `div.wikia-gallery-item`
+   - Visits each hero's detail page
+   - Gets the name from the `<h1 class="page-header__title">` tag
+   - Gets the image from the infobox (`aside.portable-infobox`)
+   - Finds the "Gallery" section → "Artwork" or "Splash Arts"
+   - Gets all skins from `div.wikia-gallery-item`
 
 3. **Scrape Common Skins:**
 
-   - Mengakses halaman `Common_skins`
-   - Parsing gallery items
-   - Mengambil data dari atribut `alt` image (format: "HeroName - SkinName")
-   - Mencocokkan dengan data yang sudah ada
+   - Opens the `Common_skins` page
+   - Parses the gallery items
+   - Gets data from the image `alt` attribute (format: "HeroName - SkinName")
+   - Matches it with the existing data
 
-4. **Update Kategori:**
+4. **Update Categories:**
 
-   - Membaca file `mlbb_heroes.json`
-   - Menambahkan field `category` untuk setiap skin
-   - Menyimpan kembali dengan data yang sudah diupdate
+   - Reads the `mlbb_heroes.json` file
+   - Adds a `category` field to every skin
+   - Saves the updated data
 
 5. **Error Handling:**
-   - Try-catch untuk setiap request
-   - Timeout 15 detik per request
-   - Continue ke hero berikutnya jika terjadi error
+   - Try-catch for every request
+   - 15 second timeout per request
+   - Continues to the next hero if an error occurs
 
-### Selector CSS yang Digunakan
+### CSS Selectors Used
 
 ```python
-# Tabel hero (di List_of_heroes)
+# Hero table (on List_of_heroes)
 table.wikitable
 
-# Nama hero
+# Hero name
 h1.page-header__title
 
-# Gambar hero
+# Hero image
 aside.portable-infobox figure.pi-item a.image img
 
-# Gallery skin (di halaman hero)
+# Skin gallery (on a hero page)
 div.wikia-gallery > div.wikia-gallery-item
 
-# Gallery Common skins (di halaman Common_skins)
+# Common skins gallery (on Common_skins)
 div.wikia-gallery-item > img.thumbimage
 ```
 
-## ⚠️ Catatan Penting
+## ⚠️ Important Notes
 
-1. **Rate Limiting:** Script menggunakan delay 1 detik antar request. Jangan mengurangi delay ini untuk menghormati server Fandom.
+1. **Rate Limiting:** The script uses a 1 second delay between requests. Do not reduce this delay, out of respect for the Fandom server.
 
-2. **Struktur HTML:** Website Fandom bisa mengubah struktur HTML kapan saja. Jika scraper tidak berfungsi, mungkin perlu update selector CSS.
+2. **HTML Structure:** The Fandom website may change its HTML structure at any time. If the scraper stops working, the CSS selectors may need to be updated.
 
-3. **Legal:** Scraping dilakukan untuk tujuan edukasi. Pastikan mengikuti Terms of Service dari Fandom.
+3. **Legal:** Scraping is done for educational purposes. Make sure you follow Fandom's Terms of Service.
 
-4. **Data Accuracy:** Beberapa hero mungkin tidak memiliki gallery skin di halaman mereka (akan menghasilkan `total_skins: 0`).
+4. **Data Accuracy:** Some heroes may not have a skin gallery on their page (this results in `total_skins: 0`).
 
 ## 🐛 Debugging
 
-Jika scraper tidak berfungsi dengan baik:
+If the scraper does not work properly:
 
-1. Jalankan script debug untuk melihat struktur HTML:
+1. Open the hero list and a hero page in a browser and inspect the current HTML structure
+2. Compare it with the selectors listed above
 
-```powershell
-python analyze_html.py
-python debug_skin.py
-python debug_zilong.py
-```
-
-2. Periksa `debug_html.html` untuk melihat struktur halaman lengkap
-
-3. Update selector CSS di `scrape_mlbb_heroes.py` sesuai struktur terbaru
+3. Update the CSS selectors in `scrape_mlbb_heroes.py` to match the latest structure
 
 ## 📝 To-Do / Future Improvements
 
-- [ ] Scraping data tambahan (role, specialty, release date)
-- [ ] Scraping stats hero (HP, damage, dll)
-- [ ] Export ke format lain (CSV, SQLite)
-- [ ] Parallel scraping untuk performa lebih cepat
-- [ ] Web interface untuk menampilkan data
-- [ ] Update incremental (hanya scrape hero baru)
+- [ ] Scrape additional data (role, specialty, release date)
+- [ ] Scrape hero stats (HP, damage, etc.)
+- [ ] Export to other formats (CSV, SQLite)
+- [ ] Parallel scraping for faster performance
+- [ ] Web interface for displaying the data
+- [ ] Incremental updates (scrape only new heroes)
 
 ## 👨‍💻 Author
 
@@ -251,4 +249,4 @@ This project is for educational purposes only.
 
 ---
 
-**⭐ Tips:** Jalankan scraper saat koneksi internet stabil untuk hasil terbaik!
+**⭐ Tip:** Run the scraper on a stable internet connection for the best results!
