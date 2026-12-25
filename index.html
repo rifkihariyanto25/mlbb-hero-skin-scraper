@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Mobile Legends (MLBB) Gratis: Data Hero, Skin, dan Rank</title>
+<meta name="description" content="API gratis Mobile Legends (MLBB) berisi data hero, skin, dan rank dalam format JSON. Tanpa API key dan tanpa daftar.">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#17202e; --muted:#4f5b6d; --line:#d8dde5; --accent:#1747b5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:clamp(1.6rem, 4vw, 2.3rem); line-height:1.2; margin:16px 0 8px; }
+  h2 { font-size:1.25rem; margin:32px 0 8px; }
+  p { max-width:70ch; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  pre { background:#17202e; color:#f1f4f9; padding:14px; border-radius:8px; overflow-x:auto; font-size:.85rem; }
+  ul.endpoints { padding-left:20px; }
+  label { display:block; font-weight:600; margin-bottom:4px; }
+  input { width:100%; max-width:360px; padding:10px 12px; min-height:44px; font:inherit; border:1px solid #7b8698; border-radius:8px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:12px; margin-top:16px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px; text-align:center; font:inherit; color:inherit; }
+  button.item { cursor:pointer; }
+  button.item:hover { border-color:var(--accent); }
+  .item img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; background:var(--line); display:block; margin-bottom:6px; }
+  .back { min-height:44px; padding:8px 16px; font:inherit; cursor:pointer; background:var(--card); border:1px solid #7b8698; border-radius:8px; }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>API Mobile Legends (MLBB) gratis</h1>
+  <p>Data hero, skin, dan rank Mobile Legends: Bang Bang dalam format JSON. Tanpa API key dan tanpa daftar.</p>
+  <p><a href="https://github.com/rifkihariyanto25/mlbb-hero-skin-scraper">Dokumentasi dan kode di GitHub</a></p>
+
+  <h2>Cara pakai</h2>
+<pre><code>const res = await fetch("https://rifkihariyanto25.github.io/mlbb-hero-skin-scraper/api/heroes/miya.json");
+const miya = await res.json();
+console.log(miya.skins);</code></pre>
+  <ul class="endpoints">
+    <li><a href="api/index.json">api/index.json</a>: ringkasan</li>
+    <li><a href="api/heroes.json">api/heroes.json</a>: semua hero</li>
+    <li><a href="api/heroes/miya.json">api/heroes/{nama}.json</a>: satu hero dan skinnya</li>
+    <li><a href="api/skins.json">api/skins.json</a>: semua skin</li>
+    <li><a href="api/ranks.json">api/ranks.json</a>: data rank</li>
+  </ul>
+
+  <h2 id="title">Coba cari hero</h2>
+  <div id="search">
+    <label for="q">Nama hero</label>
+    <input id="q" type="search" placeholder="Contoh: Miya" autocomplete="off">
+  </div>
+  <button id="back" class="back" type="button" hidden>Kembali ke daftar hero</button>
+  <p id="status" role="status" class="muted">Memuat data hero...</p>
+  <div id="grid" class="grid"></div>
+
+  <footer class="muted">
+    Proyek penggemar tidak resmi, tidak berafiliasi dengan Moonton. Nama dan gambar game milik pemiliknya.
+    Sumber data: <a href="https://mobile-legends.fandom.com">Mobile Legends Wiki (Fandom)</a>.
+  </footer>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var heroes = [], current = 0;
+
+  function card(tag, name, src) {
+    var el = document.createElement(tag);
+    el.className = 'item';
+    var img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.width = 120; img.height = 120;
+    img.onerror = function () { img.removeAttribute('src'); };
+    if (src) img.src = src;
+    el.appendChild(img);
+    el.appendChild(document.createTextNode(name));
+    return el;
+  }
+
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  function fail() { $('status').textContent = 'Data gagal dimuat. Periksa koneksi, lalu muat ulang halaman.'; }
+
+  function showList() {
+    current++;
+    var q = $('q').value.trim().toLowerCase();
+    var found = heroes.filter(function (h) { return h.name.toLowerCase().indexOf(q) !== -1; });
+    $('search').hidden = false; $('back').hidden = true;
+    $('title').textContent = 'Coba cari hero';
+    $('status').textContent = found.length ? found.length + ' hero. Pilih untuk melihat skinnya.' : 'Hero tidak ditemukan. Coba nama lain.';
+    $('grid').replaceChildren.apply($('grid'), found.map(function (h) {
+      var b = card('button', h.name, h.image);
+      b.type = 'button';
+      b.onclick = function () { showHero(h.slug); };
+      return b;
+    }));
+  }
+
+  function showHero(slug) {
+    var request = ++current;
+    $('status').textContent = 'Memuat skin...';
+    getJson('api/heroes/' + slug + '.json').then(function (h) {
+      if (request !== current) return;
+      $('search').hidden = true; $('back').hidden = false;
+      $('title').textContent = 'Skin ' + h.name;
+      $('status').textContent = h.total_skins + ' skin.';
+      $('grid').replaceChildren.apply($('grid'), h.skins.map(function (s) { return card('div', s.name, s.image); }));
+      $('back').focus();
+      $('title').scrollIntoView();
+    }).catch(fail);
+  }
+
+  $('q').addEventListener('input', showList);
+  $('back').addEventListener('click', showList);
+  getJson('api/heroes.json').then(function (data) { heroes = data; showList(); }).catch(fail);
+})();
+</script>
+</body>
+</html>
