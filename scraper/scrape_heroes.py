@@ -1,5 +1,6 @@
-import requests
 from bs4 import BeautifulSoup
+
+from wiki import fetch
 import json
 import time
 from pathlib import Path
@@ -7,14 +8,6 @@ from pathlib import Path
 DATA_FILE = Path(__file__).resolve().parent.parent / "mlbb_heroes.json"
 BASE_URL = "https://mobile-legends.fandom.com"
 LIST_URL = "https://mobile-legends.fandom.com/wiki/List_of_heroes"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-
-
-def fetch(url):
-    """Ambil HTML dari URL"""
-    resp = requests.get(url, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    return resp.text
 
 
 def get_hero_links(html):
@@ -85,7 +78,7 @@ def scrape_hero_detail(url):
     data["hero_name"] = title_tag.get_text(strip=True) if title_tag else "Unknown"
 
     # 2. Gambar Hero utama (dari infobox)
-    hero_img = soup.select_one("aside.portable-infobox figure.pi-item a.image img")
+    hero_img = soup.select_one("aside.portable-infobox figure.pi-item a img")
     data["hero_image"] = hero_img.get("src") if hero_img else None
 
     # 3. Daftar Skin (nama + gambar) - Cari dari section "Gallery" > "Artwork" atau "Splash Arts"

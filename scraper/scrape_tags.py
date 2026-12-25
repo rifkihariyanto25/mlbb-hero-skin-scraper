@@ -10,8 +10,9 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+from wiki import fetch
+
 DATA_FILE = Path(__file__).resolve().parent.parent / "mlbb_heroes.json"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 WIKI = "https://mobile-legends.fandom.com/wiki/"
 # Several page names per tag: the first one that yields skins is used.
 TAG_PAGES = {
@@ -51,12 +52,6 @@ def match_skins(html, heroes):
                 found.add(known[key])
                 break
     return found
-
-
-def fetch(url):
-    resp = requests.get(url, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    return resp.text
 
 
 def find_tag(tag, heroes):

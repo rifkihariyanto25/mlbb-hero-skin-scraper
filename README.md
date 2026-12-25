@@ -112,7 +112,7 @@ To get a shorter address, open **Settings > Pages**, choose **Deploy from a bran
 
 ## Scraping etiquette
 
-The scraper waits 1 second between hero pages. Do not reduce this delay, and follow Fandom's Terms of Use. If the wiki changes its page layout, the selectors in `scraper/` need to be updated.
+The scraper reads pages through the official MediaWiki API (`api.php`) and identifies itself in the User-Agent. The scraper waits 1 second between hero pages. Do not reduce this delay, and follow Fandom's Terms of Use. If the wiki changes its page layout, the selectors in `scraper/` need to be updated.
 
 ## Author
 

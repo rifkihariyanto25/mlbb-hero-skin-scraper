@@ -33,6 +33,10 @@ def check(old, new):
     skins = [s for h in new for s in h["skins"]]
     if not any(s.get("category") not in (None, "Other") for s in skins):
         problems.append("no skin has a category")
+    if any(not (s.get("skin_image") or "").startswith("http") for s in skins):
+        problems.append("some skin images have no address")
+    if sum(not h.get("hero_image") for h in new) > sum(not h.get("hero_image") for h in old):
+        problems.append("some heroes lost their image")
     return problems
 
 

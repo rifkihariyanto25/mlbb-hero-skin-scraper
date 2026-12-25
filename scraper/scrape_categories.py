@@ -1,5 +1,6 @@
-import requests
 from bs4 import BeautifulSoup
+
+from wiki import fetch
 import json
 import html as html_module
 import re
@@ -7,7 +8,6 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "mlbb_heroes.json"
 BASE_URL = "https://mobile-legends.fandom.com"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 CATEGORY_URLS = {
     "Common": "https://mobile-legends.fandom.com/wiki/Common_skins",
@@ -17,13 +17,6 @@ CATEGORY_URLS = {
     "Grand": "https://mobile-legends.fandom.com/wiki/Grand_skins",
     "Supreme": "https://mobile-legends.fandom.com/wiki/Supreme_skins",
 }
-
-
-def fetch(url):
-    """Ambil HTML dari URL"""
-    resp = requests.get(url, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    return resp.text
 
 
 def scrape_category(category_name, url):
