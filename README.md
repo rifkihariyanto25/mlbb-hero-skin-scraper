@@ -1,8 +1,16 @@
-# MLBB Hero and Skin API
+# Mobile Legends (MLBB) Hero and Skin API
 
 A free static JSON API for Mobile Legends: Bang Bang heroes, skins, and ranks, plus the Python scraper that collects the data from the [Mobile Legends Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/List_of_heroes).
 
 No API key, no server, no sign up.
+
+**Bahasa Indonesia:** API gratis data hero, skin, dan rank Mobile Legends: Bang Bang dalam format JSON. Tanpa API key dan tanpa daftar. Cocok untuk belajar, tugas kuliah, atau membuat galeri skin. Cara pakai: panggil salah satu alamat di bawah, misalnya [data hero Miya](https://raw.githubusercontent.com/rifkihariyanto25/mlbb-hero-skin-scraper/main/api/heroes/miya.json).
+
+<p>
+  <img src="rank_images/Epic.png" alt="Mobile Legends Epic rank" width="64">
+  <img src="rank_images/Legend.png" alt="Mobile Legends Legend rank" width="64">
+  <img src="rank_images/Mythic.png" alt="Mobile Legends Mythic rank" width="64">
+</p>
 
 > Unofficial fan project, not affiliated with Moonton. Game names and images belong to their owners.
 
