@@ -77,22 +77,19 @@ Requires Python 3.7+.
 
 ```bash
 pip install -r requirements.txt
-
-python scraper/scrape_heroes.py       # 1. heroes and skins (about 3 minutes)
-python scraper/scrape_categories.py   # 2. skin categories
-python tools/build_api.py             # 3. rebuild api/
-python -m unittest discover tests     # 4. check the result
+python update.py
 ```
 
-Then commit and push `mlbb_heroes.json` and `api/`.
+`update.py` scrapes heroes and skins (about 3 minutes), adds categories, rebuilds `api/`, runs the tests, and lists the new skins. If the wiki blocks the request or its layout changes, the old data is kept.
 
-Step 1 replaces `mlbb_heroes.json`, so always run step 2 after it. Run `python scraper/stats.py` to count skins per category.
+Then commit and push `mlbb_heroes.json` and `api/`. Run `python scraper/stats.py` to count skins per category.
 
 ## Project structure
 
 ```
 api/                  generated JSON API (do not edit by hand)
 scraper/              scrape_heroes.py, scrape_categories.py, stats.py
+update.py             scrape and rebuild in one command
 tools/build_api.py    builds api/ from the data files
 tests/                API tests
 mlbb_heroes.json      hero and skin data
