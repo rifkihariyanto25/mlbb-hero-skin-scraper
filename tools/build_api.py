@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = "https://mobile-legends.fandom.com"
+LOGO_BASE = "https://raw.githubusercontent.com/rifkihariyanto25/mlbb-hero-skin-scraper/main/rank_images"
 DISCLAIMER = (
     "Unofficial fan project, not affiliated with Moonton. "
     "Game names and images belong to their owners."
@@ -31,6 +32,14 @@ def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def with_logo(rank):
+    """Add the URL of the logo stored in rank_images/."""
+    filename = rank["rank_name"].replace(" ", "_") + ".png"
+    if not (ROOT / "rank_images" / filename).is_file():
+        raise ValueError(f"Missing rank logo: {filename}")
+    return {**rank, "logo": f"{LOGO_BASE}/{filename}"}
 
 
 def build(heroes, ranks, out):
@@ -65,7 +74,7 @@ def build(heroes, ranks, out):
 
     write(out / "heroes.json", summaries)
     write(out / "skins.json", skins)
-    write(out / "ranks.json", ranks)
+    write(out / "ranks.json", [with_logo(r) for r in ranks])
 
     categories = sorted({s["category"] for s in skins if s["category"]})
     for category in categories:

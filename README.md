@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/rifkihariyanto25/mlbb-hero-skin-scraper/main/a
 | `/heroes.json` | All heroes: `slug`, `name`, `image`, `total_skins` |
 | `/heroes/{slug}.json` | One hero with all skins, for example `/heroes/miya.json` |
 | `/skins.json` | All skins in one list, each with `hero` and `hero_slug` |
-| `/ranks.json` | Rank tiers, divisions, and star ranges |
+| `/ranks.json` | Rank tiers, divisions, star ranges, and a `logo` URL for each rank (`rank_image` is the Fandom original) |
 
 A slug is the hero name in lowercase with `-` between words: `yu-zhong`, `x-borg`, `change` (Chang'e).
 
