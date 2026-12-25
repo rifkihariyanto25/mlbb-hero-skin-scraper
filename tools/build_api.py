@@ -55,6 +55,7 @@ def build(heroes, ranks, out):
                 "name": s["skin_name"],
                 "image": s["skin_image"],
                 "category": s.get("category"),
+                "tags": s.get("tags", []),
             }
             for s in hero["skins"]
         ]
@@ -81,6 +82,11 @@ def build(heroes, ranks, out):
         write(out / "categories" / f"{slugify(category)}.json",
               [s for s in skins if s["category"] == category])
 
+    tags = sorted({t for s in skins for t in s["tags"]})
+    for tag in tags:
+        write(out / "tags" / f"{slugify(tag)}.json",
+              [s for s in skins if tag in s["tags"]])
+
     write(out / "index.json", {
         "name": "MLBB Hero and Skin API",
         "source": SOURCE,
@@ -88,8 +94,10 @@ def build(heroes, ranks, out):
         "total_heroes": len(summaries),
         "total_skins": len(skins),
         "categories": [slugify(c) for c in categories],
+        "tags": [slugify(t) for t in tags],
         "endpoints": ["heroes.json", "heroes/{slug}.json", "skins.json", "ranks.json"]
-        + (["categories/{category}.json"] if categories else []),
+        + (["categories/{category}.json"] if categories else [])
+        + (["tags/{tag}.json"] if tags else []),
     })
     return len(summaries), len(skins), categories
 

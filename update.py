@@ -3,6 +3,7 @@
 The old data is restored if a step fails or the new data looks broken.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,7 +13,9 @@ DATA_FILE = ROOT / "mlbb_heroes.json"
 
 
 def run(*args):
-    subprocess.run([sys.executable, *args], cwd=ROOT, check=True)
+    # UTF-8 keeps the emoji in the scraper output from crashing Git Bash on Windows.
+    env = {**os.environ, "PYTHONUTF8": "1"}
+    subprocess.run([sys.executable, "-u", *args], cwd=ROOT, check=True, env=env)
 
 
 def skin_keys(heroes):
@@ -33,6 +36,17 @@ def check(old, new):
     return problems
 
 
+def keep_old_tags(old, new):
+    """Restore a tag that vanished completely, because its wiki page failed."""
+    found = {t for h in new for s in h["skins"] for t in s.get("tags", [])}
+    before = {(h["hero_name"], s["skin_name"]): s.get("tags", []) for h in old for s in h["skins"]}
+    for hero in new:
+        for skin in hero["skins"]:
+            lost = [t for t in before.get((hero["hero_name"], skin["skin_name"]), []) if t not in found]
+            if lost:
+                skin["tags"] = sorted(set(skin.get("tags", [])) | set(lost))
+
+
 def main():
     backup = DATA_FILE.read_bytes()
     old = json.loads(backup)
@@ -40,7 +54,10 @@ def main():
     try:
         run("scraper/scrape_heroes.py")
         run("scraper/scrape_categories.py")
+        run("scraper/scrape_tags.py")
         new = json.loads(DATA_FILE.read_bytes())
+        keep_old_tags(old, new)
+        DATA_FILE.write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
         problems = check(old, new)
         if problems:
             sys.exit("Update cancelled, old data kept: " + "; ".join(problems))

@@ -28,6 +28,7 @@ https://raw.githubusercontent.com/rifkihariyanto25/mlbb-hero-skin-scraper/main/a
 | `/heroes.json` | All heroes: `slug`, `name`, `image`, `total_skins` |
 | `/heroes/{slug}.json` | One hero with all skins, for example `/heroes/miya.json` |
 | `/skins.json` | All skins in one list, each with `hero` and `hero_slug` |
+| `/tags/{tag}.json` | Skins of one series: `collector`, `starlight`, or `legend` (appears after the tag scraper is run) |
 | `/ranks.json` | Rank tiers, divisions, star ranges, and a `logo` URL for each rank (`rank_image` is the Fandom original) |
 
 A slug is the hero name in lowercase with `-` between words: `yu-zhong`, `x-borg`, `change` (Chang'e).
@@ -88,7 +89,7 @@ pip install -r requirements.txt
 python update.py
 ```
 
-`update.py` scrapes heroes and skins (about 3 minutes), adds categories, rebuilds `api/`, runs the tests, and lists the new skins. If the wiki blocks the request or its layout changes, the old data is kept.
+`update.py` scrapes heroes and skins (about 3 minutes), adds categories and series tags, rebuilds `api/`, runs the tests, and lists the new skins. If the wiki blocks the request or its layout changes, the old data is kept.
 
 Then commit and push `mlbb_heroes.json` and `api/`. Run `python scraper/stats.py` to count skins per category.
 
@@ -96,7 +97,7 @@ Then commit and push `mlbb_heroes.json` and `api/`. Run `python scraper/stats.py
 
 ```
 api/                  generated JSON API (do not edit by hand)
-scraper/              scrape_heroes.py, scrape_categories.py, stats.py
+scraper/              scrape_heroes.py, scrape_categories.py, scrape_tags.py, stats.py
 update.py             scrape and rebuild in one command
 tools/build_api.py    builds api/ from the data files
 tests/                API tests

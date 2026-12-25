@@ -28,7 +28,7 @@ class ApiTest(unittest.TestCase):
 
     def test_category_endpoints(self):
         heroes = [{"hero_name": "A", "skins": [
-            {"skin_name": "x", "skin_image": "u", "category": "Common"},
+            {"skin_name": "x", "skin_image": "u", "category": "Common", "tags": ["Collector"]},
             {"skin_name": "y", "skin_image": "u"},
         ]}]
         with tempfile.TemporaryDirectory() as tmp:
@@ -36,6 +36,7 @@ class ApiTest(unittest.TestCase):
             build(heroes, [], out)
             self.assertEqual([s["name"] for s in read(out / "categories" / "common.json")], ["x"])
             self.assertEqual(read(out / "index.json")["categories"], ["common"])
+            self.assertEqual([s["name"] for s in read(out / "tags" / "collector.json")], ["x"])
 
 
 if __name__ == "__main__":

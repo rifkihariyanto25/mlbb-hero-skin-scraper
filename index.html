@@ -26,7 +26,10 @@
   button.item:hover { border-color:var(--accent); }
   .item img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; background:var(--line); display:block; margin-bottom:6px; }
   .item.rank img { object-fit:contain; background:none; }
-  .back { min-height:44px; padding:8px 16px; font:inherit; cursor:pointer; background:var(--card); border:1px solid #7b8698; border-radius:8px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .filters[hidden] { display:none; }
+  .filters button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .back, .filters button { min-height:44px; padding:8px 16px; font:inherit; cursor:pointer; background:var(--card); border:1px solid #7b8698; border-radius:8px; }
   footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem; }
 </style>
 </head>
@@ -58,6 +61,7 @@ console.log(miya.skins);</code></pre>
     <input id="q" type="search" placeholder="Contoh: Miya" autocomplete="off">
   </div>
   <button id="back" class="back" type="button" hidden>Kembali ke daftar hero</button>
+  <div id="filters" class="filters" hidden></div>
   <p id="status" role="status" class="muted">Memuat data hero...</p>
   <div id="grid" class="grid"></div>
 
@@ -100,6 +104,8 @@ console.log(miya.skins);</code></pre>
     var q = $('q').value.trim().toLowerCase();
     var found = heroes.filter(function (h) { return h.name.toLowerCase().indexOf(q) !== -1; });
     $('search').hidden = false; $('back').hidden = true;
+    $('filters').hidden = !$('filters').children.length;
+    press('');
     $('title').textContent = 'Coba cari hero';
     $('status').textContent = found.length ? found.length + ' hero. Pilih untuk melihat skinnya.' : 'Hero tidak ditemukan. Coba nama lain.';
     $('grid').replaceChildren.apply($('grid'), found.map(function (h) {
@@ -110,12 +116,34 @@ console.log(miya.skins);</code></pre>
     }));
   }
 
+  function press(tag) {
+    Array.prototype.forEach.call($('filters').children, function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
+    });
+  }
+
+  function showTag(tag) {
+    var request = ++current;
+    if (!tag) { showList(); return; }
+    press(tag);
+    $('status').textContent = 'Memuat skin...';
+    getJson('api/tags/' + tag + '.json').then(function (skins) {
+      if (request !== current) return;
+      $('title').textContent = 'Skin ' + label(tag);
+      $('status').textContent = skins.length + ' skin.';
+      $('grid').replaceChildren.apply($('grid'), skins.map(function (s) { return card('div', s.hero + ': ' + s.name, s.image); }));
+    }).catch(fail);
+  }
+
+  function label(tag) { return tag.charAt(0).toUpperCase() + tag.slice(1); }
+
   function showHero(slug) {
     var request = ++current;
     $('status').textContent = 'Memuat skin...';
     getJson('api/heroes/' + slug + '.json').then(function (h) {
       if (request !== current) return;
       $('search').hidden = true; $('back').hidden = false;
+      $('filters').hidden = true;
       $('title').textContent = 'Skin ' + h.name;
       $('status').textContent = h.total_skins + ' skin.';
       $('grid').replaceChildren.apply($('grid'), h.skins.map(function (s) { return card('div', s.name, s.image); }));
@@ -132,6 +160,20 @@ console.log(miya.skins);</code></pre>
     }));
     $('ranks-status').hidden = true;
   }).catch(function () { $('ranks-status').textContent = 'Data rank gagal dimuat.'; });
+
+  getJson('api/index.json').then(function (info) {
+    if (!info.tags.length) return;
+    [''].concat(info.tags).forEach(function (tag) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.tag = tag;
+      b.textContent = tag ? label(tag) : 'Semua hero';
+      b.onclick = function () { showTag(tag); };
+      $('filters').appendChild(b);
+    });
+    press('');
+    $('filters').hidden = false;
+  }).catch(fail);
 
   $('q').addEventListener('input', showList);
   $('back').addEventListener('click', showList);
