@@ -14,7 +14,7 @@ DATA_FILE = ROOT / "mlbb_heroes.json"
 
 def run(*args):
     # UTF-8 keeps the emoji in the scraper output from crashing Git Bash on Windows.
-    env = {**os.environ, "PYTHONUTF8": "1"}
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     subprocess.run([sys.executable, "-u", *args], cwd=ROOT, check=True, env=env)
 
 
